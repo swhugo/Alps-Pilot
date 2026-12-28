@@ -11,3 +11,6 @@ Airports (folders bern, genf, lugano, muenchen, wien, paris, rom, barcelona, ams
 maps (c) OpenStreetMap contributors (ODbL), heights from Terrain Tiles (Mapzen)
 air photos: (c) swisstopo, (c) IGN France, (c) Bayerische Vermessungsverwaltung (CC BY 4.0), (c) basemap.at, Geoportale Nazionale, U.S. Geological Survey, Geospatial Information Authority of Japan (GSI), PNOA (c) IGN Espana (CC BY 4.0), PDOK Beeldmateriaal (CC BY 4.0)
 wide land, europe.jpg and world.jpg: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2016)
+
+Fly anywhere: airports.json from OurAirports (public domain, https://ourairports.com/data/), cities.json from GeoNames (CC BY 4.0, https://www.geonames.org)
+land that is loaded while playing (folder cache): Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2016), heights from Terrain Tiles (Mapzen)
