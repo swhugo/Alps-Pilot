@@ -1,0 +1,13 @@
+Pictures made from Poly Haven assets (https://polyhaven.com), licence CC0, free for any use:
+sky_sea: kloofendal_48d_partly_cloudy_puresky   road: asphalt_track   grass: leafy_grass   rock: cliff_side   concrete: concrete_floor_worn_001   fir: fir_sapling_medium
+leaf: drawn by code
+They and the files in stack/ come from the game Corsa Octane (folder kerbkings).
+
+zug.json: (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+near*, mid, far: air photos (c) swisstopo, https://www.swisstopo.admin.ch
+land.bin: heights from Terrain Tiles (Mapzen), land use from OpenStreetMap
+
+Airports (folders bern, genf, lugano, muenchen, wien, paris, rom, barcelona, amsterdam, newyork, losangeles, tokyo and the main folder):
+maps (c) OpenStreetMap contributors (ODbL), heights from Terrain Tiles (Mapzen)
+air photos: (c) swisstopo, (c) IGN France, (c) Bayerische Vermessungsverwaltung (CC BY 4.0), (c) basemap.at, Geoportale Nazionale, U.S. Geological Survey, Geospatial Information Authority of Japan (GSI), PNOA (c) IGN Espana (CC BY 4.0), PDOK Beeldmateriaal (CC BY 4.0)
+wide land, europe.jpg and world.jpg: Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2016)
