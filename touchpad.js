@@ -57,27 +57,32 @@ function TouchPad(o) {
     want(codes);
   };
   const endStick = () => { if (!stick) return; stick = null; want([]); rest(); };
+  let press = null; // a finger on a button in the left half
   left.onpointerdown = e => {
+    if (o.grab && press === null && e.clientY < innerHeight * .62 && o.grab.down(e)) { press = e.pointerId; left.setPointerCapture(e.pointerId); return; }
     if (stick) return;
     left.setPointerCapture(e.pointerId);
     stick = { id: e.pointerId, x: Math.max(66, e.clientX), y: Math.min(innerHeight - 66, e.clientY) };
     base.style.left = stick.x + 'px'; base.style.top = stick.y + 'px';
     moveStick(e);
   };
-  left.onpointermove = e => { if (stick && e.pointerId === stick.id) moveStick(e); };
-  left.onpointerup = left.onpointercancel = e => { if (stick && e.pointerId === stick.id) endStick(); };
+  left.onpointermove = e => { if (e.pointerId === press) { o.grab.move(e); return; } if (stick && e.pointerId === stick.id) moveStick(e); };
+  left.onpointerup = left.onpointercancel = e => { if (e.pointerId === press) { press = null; o.grab.up(e); return; } if (stick && e.pointerId === stick.id) endStick(); };
 
   // ----- looking around -----
-  const looks = new Map();
+  // o.grab: things in the picture that a finger can press or turn (buttons in the cockpit)
+  const looks = new Map(), G = o.grab;
   const lookOn = (el, on) => {
-    el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); looks.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+    el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); looks.set(e.pointerId, { x: e.clientX, y: e.clientY, g: !!(G && G.down(e)) }); });
     el.addEventListener('pointermove', e => {
       const p = looks.get(e.pointerId);
       if (!p) return;
+      if (p.g && G.move(e)) { p.x = e.clientX; p.y = e.clientY; return; }
+      p.g = false;
       o.look(e.clientX - p.x, e.clientY - p.y);
       p.x = e.clientX; p.y = e.clientY;
     });
-    for (const type of ['pointerup', 'pointercancel']) el.addEventListener(type, e => looks.delete(e.pointerId));
+    for (const type of ['pointerup', 'pointercancel']) el.addEventListener(type, e => { const p = looks.get(e.pointerId); if (p && p.g) G.up(e); looks.delete(e.pointerId); });
   };
   lookOn(right);
 
